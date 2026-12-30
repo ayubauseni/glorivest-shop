@@ -1,0 +1,1 @@
+export default function AccountPage(){return <section className="container min-h-[45vh] py-20"><p className="eyebrow">Your account</p><h1 className="mt-3 text-4xl font-semibold tracking-[-.06em]">Welcome to GLORIVEST.</h1><p className="mt-6 text-sm text-neutral-500">Customer authentication and account management are scheduled for the next implementation stage.</p></section>}

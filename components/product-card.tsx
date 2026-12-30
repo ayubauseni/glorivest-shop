@@ -1,0 +1,4 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type {Product} from '@/lib/catalog/products';
+export function ProductCard({product}:{product:Product}){return <Link href={`/products/${product.slug}`} className="product-card group"><div className="product-image relative"><Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" unoptimized className="object-cover"/>{product.badge&&<span className="absolute left-3 top-3 bg-white px-3 py-1 text-[10px] uppercase tracking-wider">{product.badge}</span>}</div><div className="flex items-start justify-between gap-3 pt-4"><div><p className="text-sm font-medium">{product.name}</p><p className="mt-1 text-xs text-neutral-500">{product.category}</p></div><p className="whitespace-nowrap text-sm">${product.price.toFixed(2)}</p></div></Link>}

@@ -1,0 +1,1 @@
+export default function CheckoutPage(){return <section className="container min-h-[45vh] py-20"><p className="eyebrow">Secure checkout</p><h1 className="mt-3 text-4xl font-semibold tracking-[-.06em]">Checkout</h1><p className="mt-6 text-sm text-neutral-500">Checkout is not enabled in this foundation build. No payments can be taken.</p></section>}

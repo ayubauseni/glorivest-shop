@@ -1,0 +1,7 @@
+import Image from 'next/image';
+import {notFound} from 'next/navigation';
+import {getPreviewProduct,previewProducts} from '@/lib/catalog/products';
+import type {Metadata} from 'next';
+export function generateStaticParams(){return previewProducts.map(p=>({slug:p.slug}))}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=getPreviewProduct(slug);return {title:p?.name??'Product not found'}}
+export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getPreviewProduct(slug);if(!p)notFound();return <section className="container grid gap-10 py-14 md:grid-cols-2 md:py-20"><div className="relative aspect-square bg-neutral-100"><Image src={p.image} alt={p.name} fill sizes="(max-width:768px) 100vw, 50vw" unoptimized className="object-cover"/></div><div className="max-w-lg py-3"><p className="eyebrow">{p.category}</p><h1 className="mt-4 text-4xl font-semibold tracking-[-.06em]">{p.name}</h1><p className="mt-5 text-xl">${p.price.toFixed(2)} <span className="text-xs text-neutral-400">USD preview</span></p><p className="mt-7 text-sm leading-7 text-neutral-500">{p.description}</p><div className="mt-9 border-y border-[var(--line)] py-5 text-xs leading-6 text-neutral-500">This is a design preview. Product specifications, stock, shipping eligibility and checkout will be connected before launch.</div><button disabled className="btn mt-8 w-full cursor-not-allowed opacity-50">Purchasing not yet available</button></div></section>}
