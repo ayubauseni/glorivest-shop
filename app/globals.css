@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
-:root {
+:root,
+[data-theme='dark'] {
   --bg: #111111;
   --surface: #1a1a1a;
   --surface-2: #242424;
@@ -9,6 +10,17 @@
   --lime: #d8ff00;
   --signal: #ff4d2e;
   --line: #2a2a2a;
+}
+
+[data-theme='light'] {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #e9e7e0;
+  --ink: #111111;
+  --muted: #5c5a54;
+  --lime: #b8e600;
+  --signal: #e63b1f;
+  --line: #d4d1c9;
 }
 
 * { box-sizing: border-box; }
@@ -20,6 +32,7 @@ body {
   font-family: var(--font-space), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .font-condensed { font-family: var(--font-anton), Impact, sans-serif; }

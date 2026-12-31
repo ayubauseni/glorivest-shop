@@ -4,6 +4,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CartProvider } from '@/components/cart-provider';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton' });
 const space = Space_Grotesk({ subsets: ['latin'], variable: '--font-space' });
@@ -16,13 +17,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${anton.variable} ${space.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" className={`${anton.variable} ${space.variable} ${mono.variable}`}>
       <body>
-        <CartProvider>
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
-        </CartProvider>
+        <ThemeProvider>
+          <CartProvider>
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

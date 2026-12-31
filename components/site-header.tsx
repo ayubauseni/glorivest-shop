@@ -3,15 +3,17 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, UserRound, Menu, X, Plus, Minus, Trash2 } from 'lucide-react';
+import { Search, UserRound, Menu, X, Plus, Minus, Trash2, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, previewProducts, formatNaira } from '@/lib/catalog/products';
 import { useCart } from './cart-provider';
+import { useTheme } from './theme-provider';
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const { items, count, subtotal, isOpen, setIsOpen, updateQty, removeItem } = useCart();
+  const { theme, toggleTheme } = useTheme();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -23,7 +25,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="border-b border-[var(--line)] bg-[#0c0c0c] py-2 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--muted)] uppercase">
+      <div className="border-b border-[var(--line)] bg-[var(--surface)] py-2 font-mono-tech text-[10px] tracking-[0.16em] text-[var(--muted)] uppercase">
         <div className="container-x flex items-center justify-between">
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--lime)]" />
@@ -45,20 +47,27 @@ export function SiteHeader() {
           </div>
 
           <nav className="hidden items-center gap-7 font-mono-tech text-[11px] tracking-[0.14em] uppercase md:flex">
-            <Link href="/products" className="text-[var(--muted)] hover:text-white transition-colors">Shop</Link>
-            <Link href="/products?category=Outerwear" className="text-[var(--muted)] hover:text-white transition-colors">New Drop</Link>
-            <Link href="/#story" className="text-[var(--muted)] hover:text-white transition-colors">Story</Link>
+            <Link href="/products" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">Shop</Link>
+            <Link href="/products?category=Outerwear" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">New Drop</Link>
+            <Link href="/#story" className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors">Story</Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle dark or light mode"
+              className="border border-[var(--line)] p-1.5 transition-colors hover:border-[var(--lime)] hover:text-[var(--lime)]"
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 bg-white px-3 py-1.5 text-[11px] text-black transition-colors hover:bg-[var(--lime)] sm:w-44"
+              className="flex items-center gap-2 bg-[var(--ink)] px-3 py-1.5 text-[11px] text-[var(--bg)] transition-colors hover:bg-[var(--lime)] hover:text-black sm:w-40"
             >
               <Search size={14} />
               <span className="hidden sm:inline font-mono-tech uppercase tracking-wider">Search</span>
             </button>
-            <Link href="/account" aria-label="Account" className="hidden border border-[var(--line)] p-1.5 hover:border-white sm:block">
+            <Link href="/account" aria-label="Account" className="border border-[var(--line)] p-1.5 hover:border-[var(--ink)]">
               <UserRound size={16} />
             </Link>
             <button
@@ -100,7 +109,10 @@ export function SiteHeader() {
                     {cat}
                   </Link>
                 ))}
-                <Link onClick={() => setMobileOpen(false)} href="/#story" className="text-[var(--muted)] hover:text-white">
+                <Link onClick={() => setMobileOpen(false)} href="/account" className="text-[var(--muted)] hover:text-[var(--ink)]">
+                  Account
+                </Link>
+                <Link onClick={() => setMobileOpen(false)} href="/#story" className="text-[var(--muted)] hover:text-[var(--ink)]">
                   Story
                 </Link>
               </nav>
@@ -114,7 +126,7 @@ export function SiteHeader() {
         {searchOpen && (
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0d0d0d]/95 p-6 backdrop-blur-md"
+            className="fixed inset-0 z-50 bg-[var(--bg)]/95 p-6 backdrop-blur-md"
           >
             <div className="container-x pt-6">
               <div className="flex items-center gap-4 border-b border-[var(--lime)] pb-4">
@@ -124,7 +136,7 @@ export function SiteHeader() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="SEARCH JACKETS, TROUSERS, VESTS..."
-                  className="w-full bg-transparent font-mono-tech text-sm uppercase tracking-wider text-white outline-none placeholder:text-[var(--muted)]"
+                  className="w-full bg-transparent font-mono-tech text-sm uppercase tracking-wider text-[var(--ink)] outline-none placeholder:text-[var(--muted)]"
                 />
                 <button onClick={() => { setSearchOpen(false); setQuery(''); }}>
                   <X size={22} />
@@ -201,7 +213,7 @@ export function SiteHeader() {
                   <span className="text-[var(--muted)]">Subtotal</span>
                   <span className="text-[var(--lime)]">{formatNaira(subtotal)}</span>
                 </div>
-                <Link href="/cart" onClick={() => setIsOpen(false)} className="block w-full bg-[var(--lime)] py-3.5 text-center font-mono-tech text-xs font-bold tracking-[0.14em] text-black uppercase hover:bg-white transition-colors">
+                <Link href="/cart" onClick={() => setIsOpen(false)} className="block w-full bg-[var(--lime)] py-3.5 text-center font-mono-tech text-xs font-bold tracking-[0.14em] text-black uppercase hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors">
                   Checkout →
                 </Link>
               </div>
