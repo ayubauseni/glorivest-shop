@@ -1,2 +1,65 @@
+'use client';
 import Link from 'next/link';
-export function SiteFooter(){return <footer className="mt-24 border-t border-[var(--line)]"><div className="container grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr_1fr]"><div><Link href="/" className="text-xl font-black tracking-[-.08em]">GLORIVEST.</Link><p className="mt-4 max-w-xs text-sm leading-6 text-neutral-500">Technology, considered. A curated destination for the devices that move you forward.</p></div><div><p className="eyebrow mb-4">Explore</p><div className="grid gap-3 text-sm text-neutral-600"><Link href="/products">All products</Link><Link href="/products?category=audio">Audio</Link><Link href="/products?category=computing">Computing</Link></div></div><div><p className="eyebrow mb-4">Help</p><div className="grid gap-3 text-sm text-neutral-600"><Link href="/shipping">Shipping</Link><Link href="/returns">Returns</Link><Link href="/contact">Contact</Link></div></div><div><p className="eyebrow mb-4">Company</p><div className="grid gap-3 text-sm text-neutral-600"><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div></div></div><div className="container flex flex-col justify-between gap-3 border-t border-[var(--line)] py-5 text-xs text-neutral-500 sm:flex-row"><span>© {new Date().getFullYear()} GLORIVEST. All rights reserved.</span><span>International delivery · Secure checkout</span></div></footer>}
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+
+export function SiteFooter() {
+  const [email, setEmail] = useState('');
+  const [joined, setJoined] = useState(false);
+
+  return (
+    <footer className="border-t border-[var(--line)] bg-[#0c0c0c] py-16">
+      <div className="container-x grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div>
+          <p className="font-condensed text-3xl tracking-[0.06em] uppercase">GLORIVEST</p>
+          <p className="mt-2 font-mono-tech text-[10px] tracking-[0.18em] text-[var(--muted)] uppercase">
+            Wear your version. No default.
+          </p>
+          <p className="mt-8 font-mono-tech text-[10px] tracking-[0.16em] uppercase">Join Our Signals</p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (email.trim()) { setJoined(true); setEmail(''); }
+            }}
+            className="mt-3 flex max-w-xs border border-[var(--line)] bg-[var(--surface)]"
+          >
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={joined ? 'SIGNAL RECEIVED' : 'Your email'}
+              className="w-full bg-transparent px-3 py-2.5 font-mono-tech text-xs outline-none placeholder:text-[var(--muted)]"
+            />
+            <button type="submit" className="bg-white px-3 text-black hover:bg-[var(--lime)] transition-colors">
+              <ArrowRight size={15} />
+            </button>
+          </form>
+        </div>
+        <div>
+          <p className="mb-4 font-mono-tech text-[10px] tracking-[0.18em] text-[var(--muted)] uppercase">Shop</p>
+          <div className="flex flex-col gap-2.5 text-xs text-[var(--muted)]">
+            <Link href="/products" className="hover:text-white">New Drop</Link>
+            <Link href="/products" className="hover:text-white">All Products</Link>
+            <Link href="/products?category=Outerwear" className="hover:text-white">Outerwear</Link>
+          </div>
+        </div>
+        <div>
+          <p className="mb-4 font-mono-tech text-[10px] tracking-[0.18em] text-[var(--muted)] uppercase">Help</p>
+          <div className="flex flex-col gap-2.5 text-xs text-[var(--muted)]">
+            <Link href="/products" className="hover:text-white">Shipping</Link>
+            <Link href="/products" className="hover:text-white">Returns</Link>
+            <Link href="/products" className="hover:text-white">Size Guide</Link>
+          </div>
+        </div>
+        <div>
+          <p className="mb-4 font-mono-tech text-[10px] tracking-[0.18em] text-[var(--muted)] uppercase">Social</p>
+          <div className="flex flex-col gap-2.5 text-xs text-[var(--muted)]">
+            <a href="#" className="hover:text-white">Instagram</a>
+            <a href="#" className="hover:text-white">TikTok</a>
+            <a href="#" className="hover:text-white">X / Twitter</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
